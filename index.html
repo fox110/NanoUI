@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tpl style</title>
+    <link rel="stylesheet" href="./dist/libs/font-awesome/font-awesome.min.css">
+    <link rel="stylesheet" href="./dist/css/main.min.css">
+    <style>
+        /* 迷你图悬停提示：插件默认是 10px Arial 黑底白边框，这里统一成库内深色风格 */
+        .jqstooltip {
+            box-sizing: content-box;
+            padding: 6px 10px !important;
+            border: 0 !important;
+            border-radius: 3px !important;
+            background-color: #3a3f51 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+            font: 12px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif !important;
+            color: #fff !important;
+        }
+
+        .jqsfield {
+            font: inherit !important;
+            color: #fff !important;
+        }
+    </style>
+    <script src="./dist/js/jquery.min.js"></script>
+</head>
+
+<body>
+    <div class="warper animated fadeInUp">
+        <div class="row">
+            <div class="col xs-6">
+                <div class="panel m-r-sm">
+                    <div class="panel-head">
+                        <h5>表单<small>基本</small></h5>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group m-b">
+                            <label>邮箱地址</label>
+                            <input type="email" class="form-control" placeholder="请输入邮箱">
+                        </div>
+                        <div class="form-group m-b">
+                            <label>密码</label>
+                            <input type="password" class="form-control" placeholder="请输入密码">
+                        </div>
+                        <div class="form-group m-b">
+                            <label class="i-check"><input type="checkbox" checked disabled><i></i><span>我已阅读并同意</span></label>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-sm btn-primary">登录</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col xs-6">
+                <div class="panel m-l-sm">
+                    <div class="panel-head">
+                        <h5>表单<small>横向</small></h5>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row form-group m-b">
+                            <label class="col xs-2 p-r-sm">邮箱</label>
+                            <div class="col xs-10 p-l-sm">
+                                <input type="email" class="form-control" placeholder="请输入邮箱">
+                                <span class="help m-t-xs">这里是字段的辅助说明文字。</span>
+                            </div>
+                        </div>
+                        <div class="row form-group m-b">
+                            <label class="col xs-2 p-r-sm">密码</label>
+                            <div class="col xs-10 p-l-sm">
+                                <input type="password" class="form-control" placeholder="请输入密码">
+                            </div>
+                        </div>
+                        <div class="row form-group m-b">
+                            <div class="col xs-10 offset-2 p-l-sm">
+                                <label class="i-check"><input type="checkbox" checked><i></i><span>记住我</span></label>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col xs-10 offset-2 p-l-sm">
+                                <button type="submit" class="btn btn-sm btn-info">登录</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-head">
+                <h5>表单<small>内联</small></h5>
+            </div>
+            <div class="panel-body">
+                <div class="form-group m-b">
+                    <label class="sr-only">邮箱地址</label>
+                    <input type="email" class="form-control" placeholder="请输入邮箱">
+                </div>
+                <div class="form-group m-b">
+                    <label class="sr-only">密码</label>
+                    <input type="password" class="form-control" placeholder="请输入密码">
+                </div>
+                <div class="form-group m-b">
+                    <label class="i-check"><input type="checkbox"><i></i><span>记住我</span></label>
+                </div>
+                <div class="form-group m-l-xs">
+                    <button type="submit" class="btn btn-default">登录</button>
+                </div>
+            </div>
+        </div>
+        <div class="panel m-b-md">
+            <div class="panel-head">
+                <h5>表单<small>所有元素</small></h5>
+            </div>
+            <div class="panel-body">
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">邮箱</label>
+                    <div class="col xs-10 p-l-sm">
+                        <input type="email" class="form-control" placeholder="请输入邮箱">
+                        <span class="help m-t-xs">这里是字段的辅助说明文字。</span>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 lh-sm p-r-sm">输入框尺寸</label>
+                    <div class="col xs-10 p-l-sm">
+                        <input type="email" class="form-control input-sm" placeholder="小尺寸输入框">
+                        <input type="email" class="form-control m-t-sm" placeholder="默认尺寸输入框">
+                        <input type="email" class="form-control input-lg m-t-sm" placeholder="大尺寸输入框">
+                        <input type="email" class="form-control m-t-sm" placeholder="禁用状态的输入框" disabled>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">下拉选择</label>
+                    <div class="col xs-10 p-l-sm">
+                        <select name="account" class="form-control">
+                            <option value="1">选项 1</option>
+                            <option value="2">选项 2</option>
+                            <option value="3">选项 3</option>
+                        </select>
+                        <div class="col xs-5 m-t-sm">
+                            <select multiple name="account" class="form-control">
+                                <option value="1">选项 1</option>
+                                <option value="2">选项 2</option>
+                                <option value="3">选项 3</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">多行文本</label>
+                    <div class="col xs-10 p-l-sm">
+                        <textarea name="content" class="form-control" placeholder="请输入内容"></textarea>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">按钮组合</label>
+                    <div class="col xs-10 p-l-sm">
+                        <div class="input-group">
+                            <span class="input-group-addon"><input type="checkbox"></span>
+                            <input type="text" class="form-control">
+                            <span class="input-group-addon">元</span>
+                        </div>
+                        <div class="input-group m-t-sm">
+                            <input type="text" class="form-control">
+                            <span class="input-group-btn"><button class="btn btn-default">确定</button></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">Checkbox</label>
+                    <div class="col xs-10 p-t-xs p-l-sm">
+                        <label class="i-check"><input type="checkbox"><i></i><span>复选框 A</span></label>
+                        <label class="i-check"><input type="checkbox"><i></i><span>复选框 B</span></label>
+                        <label class="i-check"><input type="checkbox"><i></i><span>复选框 C</span></label>
+                        <label class="i-check"><input type="checkbox"><i></i><span>复选框 D</span></label>
+                        <label class="i-check"><input type="checkbox" disabled><i></i><span>禁用</span></label>
+                        <label class="i-check"><input type="checkbox" checked disabled><i></i><span>选中且禁用</span></label>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">单选</label>
+                    <div class="col xs-10 p-t-xs p-l-sm">
+                        <label class="i-radio m-r-sm"><input type="radio" name="sex" checked><i></i><span>男</span></label>
+                        <label class="i-radio m-r-sm"><input type="radio" name="sex" checked><i></i><span>女</span></label>
+                        <label class="i-radio"><input type="radio" disabled name="type"><i></i><span>禁用</span></label>
+                        <label class="i-radio"><input type="radio" checked disabled name="type"><i></i><span>选中且禁用</span></label>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">开关</label>
+                    <div class="col xs-10 p-t-xs p-l-sm">
+                        <label class="i-switch i-switch-sm m-r-sm"><input type="checkbox" checked=""><i></i></label>
+                        <label class="i-switch i-switch-sm bg-info m-r-sm"><input type="checkbox" checked=""><i></i></label>
+                        <label class="i-switch bg-primary m-r-sm"><input type="checkbox" checked=""><i></i></label>
+                        <label class="i-switch i-switch-lg bg-danger"><input type="checkbox" checked=""><i></i></label>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">单选开关</label>
+                    <div class="col xs-10 p-t-xs p-l-sm">
+                        <label class="i-switch bg-primary m-r-sm"><input type="radio" name="switch" checked=""><i></i></label>
+                        <label class="i-switch bg-warning"><input type="radio" name="switch"><i></i></label>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <div class="col xs-10 offset-2 p-l-sm">
+                        <button type="submit" class="btn btn-sm btn-info">登录</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col xs-6">
+                <div class="panel m-r-sm">
+                    <div class="panel-head">
+                        <h5>表格<small>基本</small></h5>
+                    </div>
+                    <div class="panel-toolbar">
+                        <form class="form-inline" method="post" autocomplete="off">
+                            <div class="form-group">
+                                <input type="text" class="form-control input-sm" placeholder="开始时间">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control input-sm" placeholder="结束时间">
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-sm btn-default"><i class="fa fa-fw fa-filter"></i>筛选</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="panel-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>年龄</th>
+                                    <th>统计</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>张三</td>
+                                    <td>男</td>
+                                    <td>23</td>
+                                    <td><span class="spark-line">5,3,9,6,5,9,7,3,5,2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>李四</td>
+                                    <td>男</td>
+                                    <td>27</td>
+                                    <td><span class="spark-line">5,3,2,-1,-3,-2,2,3,5,2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>王麻子</td>
+                                    <td>男</td>
+                                    <td>65</td>
+                                    <td><span class="spark-line">0,-3,-6,-4,-5,-4,-7,-3,-5,-2</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col xs-6">
+                <div class="panel m-l-sm">
+                    <div class="panel-head">
+                        <h5>表格<small>斑马纹效果</small></h5>
+                    </div>
+                    <div class="panel-toolbar">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-default active">本周</button>
+                            <button type="button" class="btn btn-sm btn-default">本月</button>
+                            <button type="button" class="btn btn-sm btn-default">本年</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>年龄</th>
+                                    <th>统计</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>张三</td>
+                                    <td>男</td>
+                                    <td>23</td>
+                                    <td><span class="spark-bar">5,3,9,6,5,9,7,3,5,2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>李四</td>
+                                    <td>男</td>
+                                    <td>27</td>
+                                    <td><span class="spark-bar">5,3,2,-1,-3,-2,2,3,5,2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>王麻子</td>
+                                    <td>男</td>
+                                    <td>65</td>
+                                    <td><span class="spark-bar">0,-3,-6,-4,-5,-4,-7,-3,-5,-2</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col xs-6">
+                <div class="panel m-r-sm">
+                    <div class="panel-head">
+                        <h5>表格<small>边框</small></h5>
+                    </div>
+                    <div class="panel-body">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>年龄</th>
+                                    <th>统计</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>张三</td>
+                                    <td>男</td>
+                                    <td>23</td>
+                                    <td><span class="spark-pie">226,134</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>李四</td>
+                                    <td>男</td>
+                                    <td>27</td>
+                                    <td><span class="spark-pie">0.52,1.041</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>王麻子</td>
+                                    <td>男</td>
+                                    <td>65</td>
+                                    <td><span class="spark-pie">1,2,3,2,2</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col xs-6">
+                <div class="panel m-l-sm">
+                    <div class="panel-head">
+                        <h5>表格<small>鼠标经过</small></h5>
+                    </div>
+                    <div class="panel-body">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>年龄</th>
+                                    <th>统计</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>张三</td>
+                                    <td>男</td>
+                                    <td>23</td>
+                                    <td><span class="spark-pie">226,134</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>李四</td>
+                                    <td>男</td>
+                                    <td>27</td>
+                                    <td><span class="spark-pie">0.52,1.041</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>王麻子</td>
+                                    <td>男</td>
+                                    <td>65</td>
+                                    <td><span class="spark-pie">1,2,3,2,2</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h5>按钮<small>样式</small></h5>
+            </div>
+            <div class="panel-body">
+                <button class="btn btn-default w-xs">默认</button>
+                <button class="btn btn-primary w-xs">主要</button>
+                <button class="btn btn-success w-xs">成功</button>
+                <button class="btn btn-info w-xs">信息</button>
+                <button class="btn btn-warning w-xs">警告</button>
+                <button class="btn btn-danger w-xs">危险</button>
+                <button class="btn btn-dark w-xs">深色</button>
+                <button class="btn btn-default disabled w-xs">禁用</button>
+                <div class="line line-dashed"></div>
+                <button class="btn btn-default rounded w-xs">默认</button>
+                <button class="btn btn-primary rounded w-xs">主要</button>
+                <button class="btn btn-success rounded w-xs">成功</button>
+                <button class="btn btn-info rounded w-xs">信息</button>
+                <button class="btn btn-warning rounded w-xs">警告</button>
+                <button class="btn btn-danger rounded w-xs">危险</button>
+                <button class="btn btn-dark rounded w-xs">深色</button>
+                <button class="btn btn-default rounded disabled w-xs">禁用</button>
+                <div class="line line-dashed"></div>
+                <button class="btn btn-sm btn-primary btn-addon"><i class="fa fa-plus"></i>主要</button>
+                <button class="btn btn-sm btn-info btn-addon"><i class="fa fa-trash-o"></i>信息</button>
+                <button class="btn btn-sm btn-success btn-addon"><i class="fa fa-minus pull-right"></i>成功</button>
+                <button class="btn btn-sm btn-warning btn-addon"><i class="fa fa-circle"></i>警告</button>
+                <button class="btn btn-sm btn-default btn-addon"><i class="fa fa-plus"></i>默认</button>
+                <div class="line line-dashed"></div>
+                <button class="btn btn-xs btn-success btn-addon"><i class="fa fa-music"></i>成功</button>
+                <button class="btn btn-xs btn-info btn-addon"><i class="fa fa-play pull-right"></i>信息</button>
+                <div class="line line-dashed"></div>
+                <button class="btn btn-success btn-addon"><i class="fa fa-music"></i>成功</button>
+                <button class="btn btn-info btn-addon"><i class="fa fa-play pull-right"></i>信息</button>
+                <div class="line line-dashed"></div>
+                <button class="btn btn-lg btn-success btn-addon"><i class="fa fa-music"></i>成功</button>
+                <button class="btn btn-lg btn-info btn-addon"><i class="fa fa-play pull-right"></i>信息</button>
+                <div class="line line-dashed"></div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default">左</button>
+                    <button type="button" class="btn btn-default">中</button>
+                    <button type="button" class="btn btn-default">右</button>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="btn-group-vertical">
+                    <button type="button" class="btn btn-default">上</button>
+                    <button type="button" class="btn btn-default">中</button>
+                    <button type="button" class="btn btn-default">下</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h5>其它<small>样式</small></h5>
+            </div>
+            <div class="panel-body">
+                <div class="progress progress-lg rounded">
+                    <div class="progress-bar bg-danger rounded" style="width:80%"></div>
+                </div>
+                <div class="progress m-t-xs">
+                    <div class="progress-bar bg-success" style="width:60%"></div>
+                </div>
+                <div class="progress progress-sm m-t-xs">
+                    <div class="progress-bar bg-info" style="width:40%"></div>
+                </div>
+                <div class="line line-dashed"></div>
+                <b class="badge bg-primary">1</b>
+                <b class="badge bg-success">2</b>
+                <b class="badge bg-info">3</b>
+                <b class="badge bg-warning">4</b>
+                <b class="badge bg-danger">5</b>
+                <b class="badge bg-dark">6</b>
+                <b class="badge bg-black">7</b>
+                <b class="badge bg-light">8</b>
+                <div class="line line-dashed"></div>
+                <div class="pagination">
+                    <a class="prev" href="#">«</a>
+                    <span class="current">1</span>
+                    <a class="num" href="#">2</a>
+                    <a class="num" href="#">3</a>
+                    <a class="num" href="#">4</a>
+                    <a class="num" href="#">5</a>
+                    <a class="num" href="#">6</a>
+                    <a class="next" href="#">»</a>
+                </div>
+                <div class="pagination pagination-sm m-t-xs">
+                    <a class="prev" href="#">«</a>
+                    <span class="current">1</span>
+                    <a class="num" href="#">2</a>
+                    <a class="num" href="#">3</a>
+                    <a class="num" href="#">4</a>
+                    <a class="num" href="#">5</a>
+                    <a class="num" href="#">6</a>
+                    <a class="next" href="#">»</a>
+                </div>
+                <div class="pagination pagination-lg m-t-xs">
+                    <a class="prev" href="#">«</a>
+                    <span class="current">1</span>
+                    <a class="num" href="#">2</a>
+                    <a class="num" href="#">3</a>
+                    <a class="num" href="#">4</a>
+                    <a class="num" href="#">5</a>
+                    <a class="num" href="#">6</a>
+                    <a class="next" href="#">»</a>
+                </div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-head">
+                <h5>排版<small>typo</small></h5>
+            </div>
+            <div class="panel-body typo">
+                <ul>
+                    <li>每个人都有一个<a href="#">死角</a>， 自己走不出来，别人也闯不进去。</li>
+                    <li>我把最深沉的秘密放在那里。</li>
+                    <li>你不懂我，我不怪你。</li>
+                    <li>每个人都有一道伤口， 或深或浅，盖上布，以为不存在。</li>
+                </ul>
+                <div class="line line-dashed"></div>
+                <ol>
+                    <li>每个人都有一个<a href="#">死角</a>， 自己走不出来，别人也闯不进去。</li>
+                    <li>我把最深沉的秘密放在那里。</li>
+                    <li>你不懂我，我不怪你。</li>
+                    <li>每个人都有一道伤口， 或深或浅，盖上布，以为不存在。</li>
+                </ol>
+                <div class="line line-dashed"></div>
+                <blockquote>每个人都有一个死角， 自己走不出来，别人也闯不进去。我把最深沉的秘密放在那里。你不懂我，我不怪你。每个人都有一道伤口， 或深或浅，盖上布，以为不存在。</blockquote>
+            </div>
+        </div>
+    </div>
+    <script src="./dist/js/jquery.sparkline.min.js"></script>
+    <script>
+        $(function () {
+            // 迷你折线图
+            $('.spark-line').sparkline('html', {
+                type: 'line', width: 80, height: 20,
+                lineColor: '#7266ba', fillColor: 'rgba(114,102,186,.15)',
+                spotColor: false, minSpotColor: false, maxSpotColor: false,
+                highlightSpotColor: false, highlightLineColor: false
+            });
+            // 迷你柱状图
+            $('.spark-bar').sparkline('html', {
+                type: 'bar', height: 20, barWidth: 4, barSpacing: 2, barColor: '#27c24c'
+            });
+            // 迷你饼图
+            $('.spark-pie').sparkline('html', {
+                type: 'pie', width: 20, height: 20, borderWidth: 0, offset: 0,
+                sliceColors: ['#23b7e5', '#7266ba', '#fad733', '#f05050']
+            });
+        });
+    </script>
+</body>
+
+</html>
