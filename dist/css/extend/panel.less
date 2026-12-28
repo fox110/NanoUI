@@ -1,101 +1,27 @@
 // out: false, main: ../main.min.less, compress: false
-.panel {
-    margin-bottom: 15px;
-    background-color: #fff;
-    overflow: hidden;
-}
 
-.panel-head {
-    height: 42px;
-    line-height: 42px;
-    padding: 0 15px;
-    border-top: 4px solid #e7eaec;
-    border-bottom: 1px solid #e7eaec;
-}
+/* 面板容器 */
+.panel{margin-bottom:15px;background-color:#fff;overflow:hidden}
 
-.panel-head h5 {
-    font-weight: bold;
-    font-size: 14px;
-    color: #58666e;
-    text-overflow: ellipsis;
-}
+/* 面板头部 */
+.panel-head{height:42px;line-height:42px;padding:0 15px;border-top:4px solid #e7eaec;border-bottom:1px solid #e7eaec}
+.panel-head h5{font-weight:bold;font-size:14px;color:#58666e;text-overflow:ellipsis}
+.panel-head h5 i{margin-right:5px}
+.panel-head h5 small{padding-left:5px;font-weight:normal;font-size:12px;color:#737373}
 
-.panel-head h5 i {
-    margin-right: 5px;
-}
+/* 工具条与主体 */
+.panel-toolbar{padding:10px;border-bottom:1px solid #e7eaec;background-color:#f9f9f9}
+.panel-body{padding:20px 15px}
 
-.panel-head h5 small {
-    padding-left: 5px;
-    font-weight: normal;
-    font-size: 12px;
-    color: #737373;
-}
+/* Tab 面板 */
+.panel-tab{padding:0;border:0}
+.panel-tab .hd{border-bottom:1px solid #e7eaec;background-color:#fff}
+.panel-tab .hd:after{content:'.';display:block;height:0;clear:both;visibility:hidden}
+.panel-tab .hd li{position:relative;float:left;height:38px;line-height:38px;margin-bottom:-1px;padding:0 15px;font-size:14px;color:#58666e;background-color:#f6f8f8;border:1px solid #e7eaec;border-radius:3px 3px 0 0;margin-right:3px;cursor:pointer}
+.panel-tab .hd li i{margin-right:2px}
+.panel-tab .hd li.on{border-color:#e7eaec;background-color:#fff;border:1px solid #e7eaec;border-bottom-color:#fff}
+.panel-tab .bd{padding:20px;border:1px solid #e7eaec;border-top:0}
 
-.panel-toolbar {
-    padding: 10px;
-    border-bottom: 1px solid #e7eaec;
-    background-color: #f9f9f9;
-}
-
-.panel-body {
-    padding: 20px 15px;
-}
-
-.panel-tab {
-    padding: 0;
-    border: 0;
-}
-
-.panel-tab .hd {
-    border-bottom: 1px solid #e7eaec;
-    background-color: #fff;
-}
-
-.panel-tab .hd:after {
-    content: '.';
-    display: block;
-    height: 0;
-    clear: both;
-    visibility: hidden;
-}
-
-.panel-tab .hd li {
-    position: relative;
-    float: left;
-    height: 38px;
-    line-height: 38px;
-    margin-bottom: -1px;
-    padding: 0 15px;
-    font-size: 14px;
-    color: #58666e;
-    background-color: #f6f8f8;
-    border: 1px solid #e7eaec;
-    border-radius: 3px 3px 0 0;
-    margin-right: 3px;
-    cursor: pointer;
-}
-
-.panel-tab .hd li i {
-    margin-right: 2px;
-}
-
-.panel-tab .hd li.on {
-    border-color: #e7eaec;
-    background-color: #fff;
-    border: 1px solid #e7eaec;
-    border-bottom-color: #fff;
-}
-
-.panel-tab .bd {
-    padding: 20px;
-    border: 1px solid #e7eaec;
-    border-top: 0;
-}
-
-.panel-default {
-    border: 1px solid #e7eaec;
-}
-
-.panel-default .panel-head {
-    background: #f6f8f8;
-}
+/* 默认面板 */
+.panel-default{border:1px solid #e7eaec}
+.panel-default .panel-head{background:#f6f8f8}
