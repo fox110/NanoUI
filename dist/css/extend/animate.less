@@ -1,0 +1,52 @@
+// main: ../main.min.less
+
+/* 动画基类 */
+.animated{animation-duration:.5s;animation-fill-mode:both}
+
+/* 关键帧：淡入 */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInUp{from{opacity:0;transform:translate3d(0,100%,0)}to{opacity:1;transform:none}}
+@keyframes fadeInDown{from{opacity:0;transform:translate3d(0,-100%,0)}to{opacity:1;transform:none}}
+@keyframes fadeInLeft{from{opacity:0;transform:translate3d(-100%,0,0)}to{opacity:1;transform:none}}
+@keyframes fadeInRight{from{opacity:0;transform:translate3d(100%,0,0)}to{opacity:1;transform:none}}
+@keyframes fadeInUpBig{from{opacity:0;transform:translate3d(0,2000px,0)}to{opacity:1;transform:none}}
+@keyframes fadeInDownBig{from{opacity:0;transform:translate3d(0,-2000px,0)}to{opacity:1;transform:none}}
+
+/* 关键帧：淡出 */
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes fadeOutUp{from{opacity:1}to{opacity:0;transform:translate3d(0,-100%,0)}}
+@keyframes fadeOutDown{from{opacity:1}to{opacity:0;transform:translate3d(0,100%,0)}}
+@keyframes fadeOutLeft{from{opacity:1}to{opacity:0;transform:translate3d(-100%,0,0)}}
+@keyframes fadeOutRight{from{opacity:1}to{opacity:0;transform:translate3d(100%,0,0)}}
+@keyframes fadeOutUpBig{from{opacity:1}to{opacity:0;transform:translate3d(0,-2000px,0)}}
+@keyframes fadeOutDownBig{from{opacity:1}to{opacity:0;transform:translate3d(0,2000px,0)}}
+
+/* 淡入效果类 */
+.fadeIn{animation:fadeIn .5s both}
+.fadeInUp{animation:fadeInUp .5s both}
+.fadeInDown{animation:fadeInDown .5s both}
+.fadeInLeft{animation:fadeInLeft .5s both}
+.fadeInRight{animation:fadeInRight .5s both}
+
+/* 淡出效果类 */
+.fadeOut{animation:fadeOut .5s both}
+.fadeOutUp{animation:fadeOutUp .5s both}
+.fadeOutDown{animation:fadeOutDown .5s both}
+.fadeOutLeft{animation:fadeOutLeft .5s both}
+.fadeOutRight{animation:fadeOutRight .5s both}
+
+/* Angular ngAnimate 进出场类（需配合 Angular 使用） */
+.fade-in.ng-enter{animation:fadeIn .5s}
+.fade-in.ng-leave{animation:fadeOut .5s}
+.fade-in-up.ng-enter{animation:fadeInUp .5s}
+.fade-in-up.ng-leave{animation:fadeOutUp .5s}
+.fade-in-down.ng-enter{animation:fadeInDown .5s}
+.fade-in-down.ng-leave{animation:fadeOutDown .5s}
+.fade-in-left.ng-enter{animation:fadeInLeft .5s}
+.fade-in-left.ng-leave{animation:fadeOutRight .5s}
+.fade-in-right.ng-enter{animation:fadeInRight .5s}
+.fade-in-right.ng-leave{animation:fadeOutLeft .5s}
+.fade-in-up-big.ng-enter{animation:fadeInUpBig .5s}
+.fade-in-up-big.ng-leave{animation:fadeOutUpBig .5s}
+.fade-in-down-big.ng-enter{animation:fadeInDownBig .5s}
+.fade-in-down-big.ng-leave{animation:fadeOutDownBig .5s}

@@ -29,7 +29,7 @@
 </head>
 
 <body>
-    <div class="container animated fadeInUp">
+    <div class="container ">
         <div class="row">
             <div class="col xs-6">
                 <div class="panel m-r-sm">
@@ -204,6 +204,14 @@
                         <label class="i-radio m-r-sm"><input type="radio" name="sex" checked><i></i><span>女</span></label>
                         <label class="i-radio"><input type="radio" disabled name="type"><i></i><span>禁用</span></label>
                         <label class="i-radio"><input type="radio" checked disabled name="type"><i></i><span>选中且禁用</span></label>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">单选框尺寸</label>
+                    <div class="col xs-10 p-t-xs p-l-sm">
+                        <label class="i-radio i-radio-xs m-r-sm"><input type="radio" name="rsize" checked><i></i><span>超小</span></label>
+                        <label class="i-radio i-radio-sm m-r-sm"><input type="radio" name="rsize" checked><i></i><span>小</span></label>
                     </div>
                 </div>
                 <div class="line line-dashed"></div>
@@ -441,6 +449,7 @@
                 <button class="btn btn-warning w-xs">警告</button>
                 <button class="btn btn-danger w-xs">危险</button>
                 <button class="btn btn-dark w-xs">深色</button>
+                <button class="btn btn-black w-xs">黑色</button>
                 <button class="btn btn-default disabled w-xs">禁用</button>
                 <div class="line line-dashed"></div>
                 <button class="btn btn-default rounded w-xs">默认</button>
@@ -450,6 +459,7 @@
                 <button class="btn btn-warning rounded w-xs">警告</button>
                 <button class="btn btn-danger rounded w-xs">危险</button>
                 <button class="btn btn-dark rounded w-xs">深色</button>
+                <button class="btn btn-black rounded w-xs">黑色</button>
                 <button class="btn btn-default rounded disabled w-xs">禁用</button>
                 <div class="line line-dashed"></div>
                 <button class="btn btn-sm btn-primary btn-addon"><i class="fa fa-plus"></i>主要</button>
@@ -472,6 +482,19 @@
                     <button type="button" class="btn btn-default">上移</button>
                     <button type="button" class="btn btn-default">下移</button>
                     <button type="button" class="btn btn-danger">删除</button>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="btn-group btn-group-xs m-r-sm">
+                    <button type="button" class="btn btn-default">日</button>
+                    <button type="button" class="btn btn-default">周</button>
+                </div>
+                <div class="btn-group btn-group-sm m-r-sm">
+                    <button type="button" class="btn btn-default">白天</button>
+                    <button type="button" class="btn btn-default">夜间</button>
+                </div>
+                <div class="btn-group btn-group-lg">
+                    <button type="button" class="btn btn-default">放大</button>
+                    <button type="button" class="btn btn-default">缩小</button>
                 </div>
             </div>
         </div>
@@ -542,6 +565,103 @@
                 </ol>
                 <div class="line line-dashed"></div>
                 <blockquote>每个人都有一个死角， 自己走不出来，别人也闯不进去。我把最深沉的秘密放在那里。你不懂我，我不怪你。每个人都有一道伤口， 或深或浅，盖上布，以为不存在。</blockquote>
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-head">
+                <h5>面板<small>灰头 panel-default</small></h5>
+            </div>
+            <div class="panel-body">
+                panel-default 为面板头提供浅灰背景（#f6f8f8），其余结构与默认面板完全一致。
+            </div>
+        </div>
+
+        <div class="panel panel-tab">
+            <div class="hd">
+                <ul>
+                    <li class="on"><i class="fa fa-list"></i>列表</li>
+                    <li><i class="fa fa-th-large"></i>卡片</li>
+                    <li><i class="fa fa-bar-chart"></i>图表</li>
+                </ul>
+            </div>
+            <div class="bd">
+                选项卡面板：.hd 放置标签页（当前项加 .on），.bd 放置内容区。
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h5>栅格<small>响应式</small></h5>
+            </div>
+            <div class="panel-body">
+                <div class="row m-b-sm">
+                    <div class="col xs-12 sm-6 md-3"><div class="bg-info p-sm t-c">xs-12 / sm-6 / md-3</div></div>
+                    <div class="col xs-6 md-3"><div class="bg-success p-sm t-c">xs-6 / md-3</div></div>
+                    <div class="col xs-6 md-3"><div class="bg-warning p-sm t-c">xs-6 / md-3</div></div>
+                    <div class="col xs-12 md-3"><div class="bg-danger p-sm t-c">xs-12 / md-3</div></div>
+                </div>
+                <div class="row">
+                    <div class="col xs-6 offset-2"><div class="bg-dark p-sm t-c text-white">xs-6 offset-2</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h5>尺寸与浮动<small>宽高</small></h5>
+            </div>
+            <div class="panel-body">
+                <div class="w-xxs h-md bg-dark pull-left m-r-xs"></div>
+                <div class="w-xs h-md bg-primary pull-left m-r-xs"></div>
+                <div class="w-sm h-md bg-success pull-left m-r-xs"></div>
+                <div class="w-md h-md bg-info pull-left m-r-xs"></div>
+                <div class="w-lg h-md bg-warning pull-left m-r-xs"></div>
+                <div class="w-xl h-md bg-danger pull-left m-r-xs"></div>
+                <div class="pull-clear"></div>
+                <div class="m-t-sm">宽度自 w-xxs 到 w-xl 递增（pull-left 浮动排列、pull-clear 清除浮动），高度统一 h-md；另有 w-xxl / w-full / w-auto 及 h 全系档位。</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h5>文本<small>对齐、字号与颜色</small></h5>
+            </div>
+            <div class="panel-body">
+                <p class="t-l">左对齐 t-l</p>
+                <p class="t-c">居中 t-c</p>
+                <p class="t-r">右对齐 t-r</p>
+                <div class="line line-dashed"></div>
+                <p class="ft-sz-12">字号 ft-sz-12</p>
+                <p class="ft-sz-14">字号 ft-sz-14</p>
+                <p class="ft-sz-18">字号 ft-sz-18</p>
+                <div class="line line-dashed"></div>
+                <p class="text-primary">text-primary 主要</p>
+                <p class="text-success">text-success 成功</p>
+                <p class="text-info">text-info 信息</p>
+                <p class="text-warning">text-warning 警告</p>
+                <p class="text-danger">text-danger 危险</p>
+                <p class="text-dark">text-dark 深色</p>
+                <p class="text-black">text-black 黑色</p>
+                <div class="bg-dark p-sm m-t-sm"><span class="text-white">text-white 白字</span><span class="text-light m-l-sm">text-light 浅灰字</span></div>
+                <div class="line line-dashed"></div>
+                <div class="w-lg ellipsis">ellipsis 超出宽度自动省略：这是一段非常非常非常非常长的文字</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h5>间距与杂项<small>内外边距</small></h5>
+            </div>
+            <div class="panel-body">
+                <div class="bg-info p-lg"><div class="bg-white t-c">外层 p-lg，内边距 30px</div></div>
+                <div class="bg-info p-xs m-t-md"><div class="bg-white t-c">外层 p-xs，内边距 5px</div></div>
+                <div class="bg-info p-sm t-c m-t-md m-b-lg m-r-lg">同时应用 m-t-md / m-b-lg / m-r-lg 外边距与 p-sm 内边距（右侧留白为 m-r-lg）</div>
+                <div class="line line-dashed"></div>
+                <button class="btn btn-primary rounded m-r-sm">rounded</button>
+                <button class="btn btn-primary no-radius m-r-sm">no-radius</button>
+                <button class="btn btn-default no-shadow m-r-sm">no-shadow</button>
+                <button class="btn btn-default m-r-sm"><i class="fa fa-play pull-right"></i>pull-right</button>
             </div>
         </div>
     </div>
