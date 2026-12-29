@@ -1,4 +1,4 @@
-// out: false, main: ../main.min.less, compress: false
+// main: ../main.min.less
 
 /* 表单组：标签与提示 */
 .form-group label{display:inline-block; padding-bottom:5px; font-size:12px; color:#58666e;}
@@ -12,7 +12,9 @@
 .form-group span.help{display:block; line-height:1.5; font-size:12px; color:#999;}
 
 /* 行内表单 */
-.form-inline .form-group{display:inline-block; vertical-align:middle;}
+/* 内联表单：组间距由组件统一提供，负外边距抵消末行 margin-bottom 撑出的底部空白 */
+.form-inline{margin-bottom:-15px;}
+.form-inline .form-group{display:inline-block; vertical-align:middle; margin-bottom:15px;}
 .form-inline .form-group .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; border:0; overflow:hidden; clip:rect(0,0,0,0);}
 .form-inline .form-group label.i-check{padding-bottom:0;}
 
