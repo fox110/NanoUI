@@ -29,7 +29,7 @@
 </head>
 
 <body>
-    <div class="warper animated fadeInUp">
+    <div class="container animated fadeInUp">
         <div class="row">
             <div class="col xs-6">
                 <div class="panel m-r-sm">
@@ -92,20 +92,22 @@
                 <h5>表单<small>内联</small></h5>
             </div>
             <div class="panel-body">
-                <div class="form-group m-b">
-                    <label class="sr-only">邮箱地址</label>
-                    <input type="email" class="form-control" placeholder="请输入邮箱">
-                </div>
-                <div class="form-group m-b">
-                    <label class="sr-only">密码</label>
-                    <input type="password" class="form-control" placeholder="请输入密码">
-                </div>
-                <div class="form-group m-b">
-                    <label class="i-check"><input type="checkbox"><i></i><span>记住我</span></label>
-                </div>
-                <div class="form-group m-l-xs">
-                    <button type="submit" class="btn btn-default">登录</button>
-                </div>
+                <form class="form-inline">
+                    <div class="form-group m-b">
+                        <label class="sr-only">邮箱地址</label>
+                        <input type="email" class="form-control" placeholder="请输入邮箱">
+                    </div>
+                    <div class="form-group m-b">
+                        <label class="sr-only">密码</label>
+                        <input type="password" class="form-control" placeholder="请输入密码">
+                    </div>
+                    <div class="form-group m-b">
+                        <label class="i-check"><input type="checkbox"><i></i><span>记住我</span></label>
+                    </div>
+                    <div class="form-group m-l-xs">
+                        <button type="submit" class="btn btn-default">登录</button>
+                    </div>
+                </form>
             </div>
         </div>
         <div class="panel m-b-md">
@@ -126,7 +128,6 @@
                     <div class="col xs-10 p-l-sm">
                         <input type="email" class="form-control input-sm" placeholder="小尺寸输入框">
                         <input type="email" class="form-control m-t-sm" placeholder="默认尺寸输入框">
-                        <input type="email" class="form-control input-lg m-t-sm" placeholder="大尺寸输入框">
                         <input type="email" class="form-control m-t-sm" placeholder="禁用状态的输入框" disabled>
                     </div>
                 </div>
@@ -172,7 +173,7 @@
                 </div>
                 <div class="line line-dashed"></div>
                 <div class="form-group row">
-                    <label class="col xs-2 p-r-sm">Checkbox</label>
+                    <label class="col xs-2 p-r-sm">复选框</label>
                     <div class="col xs-10 p-t-xs p-l-sm">
                         <label class="i-check"><input type="checkbox"><i></i><span>复选框 A</span></label>
                         <label class="i-check"><input type="checkbox"><i></i><span>复选框 B</span></label>
@@ -180,6 +181,14 @@
                         <label class="i-check"><input type="checkbox"><i></i><span>复选框 D</span></label>
                         <label class="i-check"><input type="checkbox" disabled><i></i><span>禁用</span></label>
                         <label class="i-check"><input type="checkbox" checked disabled><i></i><span>选中且禁用</span></label>
+                    </div>
+                </div>
+                <div class="line line-dashed"></div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">复选框尺寸</label>
+                    <div class="col xs-10 p-t-xs p-l-sm">
+                        <label class="i-check i-check-xs m-r-sm"><input type="checkbox" checked><i></i><span>超小</span></label>
+                        <label class="i-check i-check-sm m-r-sm"><input type="checkbox" checked><i></i><span>小</span></label>
                     </div>
                 </div>
                 <div class="line line-dashed"></div>
@@ -472,7 +481,7 @@
                 <h5>其它<small>样式</small></h5>
             </div>
             <div class="panel-body">
-                <div class="progress progress-lg rounded">
+                <div class="progress rounded">
                     <div class="progress-bar bg-danger rounded" style="width:80%"></div>
                 </div>
                 <div class="progress m-t-xs">
@@ -502,16 +511,6 @@
                     <a class="next" href="#">»</a>
                 </div>
                 <div class="pagination pagination-sm m-t-xs">
-                    <a class="prev" href="#">«</a>
-                    <span class="current">1</span>
-                    <a class="num" href="#">2</a>
-                    <a class="num" href="#">3</a>
-                    <a class="num" href="#">4</a>
-                    <a class="num" href="#">5</a>
-                    <a class="num" href="#">6</a>
-                    <a class="next" href="#">»</a>
-                </div>
-                <div class="pagination pagination-lg m-t-xs">
                     <a class="prev" href="#">«</a>
                     <span class="current">1</span>
                     <a class="num" href="#">2</a>
