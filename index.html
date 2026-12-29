@@ -135,18 +135,22 @@
                 <div class="form-group row">
                     <label class="col xs-2 p-r-sm">下拉选择</label>
                     <div class="col xs-10 p-l-sm">
-                        <select name="account" class="form-control">
+                        <select name="account" class="form-control" data-select>
                             <option value="1">选项 1</option>
                             <option value="2">选项 2</option>
                             <option value="3">选项 3</option>
                         </select>
-                        <div class="col xs-5 m-t-sm">
-                            <select multiple name="account" class="form-control">
-                                <option value="1">选项 1</option>
-                                <option value="2">选项 2</option>
-                                <option value="3">选项 3</option>
-                            </select>
-                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col xs-2 p-r-sm">原生下拉</label>
+                    <div class="col xs-10 p-l-sm">
+                        <select name="account_native" class="form-control">
+                            <option value="1">选项 1</option>
+                            <option value="2">选项 2</option>
+                            <option value="3">选项 3</option>
+                        </select>
+                        <span class="help m-t-xs">不加 data-select 时使用浏览器原生下拉，只套用统一的 chevron 箭头样式。</span>
                     </div>
                 </div>
                 <div class="line line-dashed"></div>
@@ -546,6 +550,7 @@
         </div>
     </div>
     <script src="./dist/js/jquery.sparkline.min.js"></script>
+    <script src="./dist/js/select.js"></script>
     <script>
         $(function () {
             // 迷你折线图

@@ -17,17 +17,45 @@
 .form-inline .form-group label.i-check{padding-bottom:0;}
 
 .form-control{display:block; width:100%; height:32px; line-height:1.42857143; padding:6px 10px; border:1px solid #e5e6e7; background-color:#fff; font-size:12px; color:#555; border-radius:2px; transition:border-color .15s ease-in-out 0s;}
-.form-control:focus{border-color:#1890ff; box-shadow: 0 0 0 0px rgba(158,227,196,.25);}
+.form-control:focus{border-color:#1890ff;}
 .form-control[disabled]{background-color:#f9f9f9;}
-.form-control:focus,.form-control:focus{border-color:#1890ff !important}
 ::placeholder{color:#999}
 .form-control:focus-visible{outline:none;}
 
 /* 下拉与文本域 */
-select.form-control{height:32px; appearance:none; -moz-appearance:none;}
-select.form-control[multiple], select.form-control[size]{height:auto;}
+select.form-control{
+    height:32px;
+    -webkit-appearance:none;
+    appearance:none;
+    -moz-appearance:none;
+    padding-right:26px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M1 1.5l3 3 3-3' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 10px center;
+    background-size:8px 6px;
+}
+select.form-control[multiple], select.form-control[size]{height:auto; padding-right:10px; background-image:none;}
+select.form-control.input-sm{height:30px;}
 textarea.form-control{height:60px; line-height:normal;overflow:hidden;resize:none;}
 
+/* 自定义下拉：select.js 增强原生 select，原生控件仍参与表单提交 */
+.i-select{position:relative; display:block;}
+.i-select > select{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;}
+.i-select-trigger{position:relative; display:block; width:100%; height:32px; padding:6px 26px 6px 10px; border:1px solid #e5e6e7; border-radius:2px; background-color:#fff; font-family:inherit; font-size:12px; color:#555; line-height:1.42857143; text-align:left; cursor:pointer; transition:border-color .15s ease-in-out;}
+.i-select-trigger:disabled{background-color:#f9f9f9; color:#999; cursor:not-allowed;}
+.i-select.is-open .i-select-trigger{border-color:#1890ff;}
+.i-select-text{display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+.i-select-text.is-placeholder{color:#999;}
+.i-select-arrow{position:absolute; top:50%; right:10px; width:5px; height:5px; margin-top:-5px; border-right:1.5px solid #999; border-bottom:1.5px solid #999; transform:rotate(45deg); transition:transform .2s ease,border-color .15s ease; pointer-events:none;}
+.i-select.is-open .i-select-arrow{margin-top:-2px; border-color:#1890ff; transform:rotate(-135deg);}
+.i-select-panel{position:absolute; z-index:1000; top:100%; left:0; right:0; max-height:224px; margin-top:4px; padding:4px 0; background-color:#fff; border:1px solid #e5e6e7; border-radius:2px; box-shadow:0 2px 10px rgba(0,0,0,.12); overflow-y:auto; display:none;}
+.i-select.is-open .i-select-panel{display:block;}
+.i-select-option{padding:6px 10px; font-size:12px; color:#555; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;}
+.i-select-option.is-active{background-color:#edf1f2;}
+.i-select-option.is-selected{color:#1890ff;}
+.i-select-option.is-disabled{color:#bbb; background-color:transparent; cursor:not-allowed;}
+
+/* 输入组 */
 .input-group{display:table; border-collapse:separate;}
 .input-group .input-group-addon{display:table-cell; width:1%; padding:5px 10px; border:1px solid #e5e6e7; background-color:#f3f3f4; text-align:center; font-size:12px; color:#555; white-space:nowrap; vertical-align:middle;}
 .input-group .input-group-addon:first-child{border-right:0; border-radius:2px 0 0 2px;}
@@ -41,6 +69,7 @@ textarea.form-control{height:60px; line-height:normal;overflow:hidden;resize:non
 .input-group .form-control:last-child{border-radius:0 2px 2px 0;}
 .input-sm{height:30px;line-height:30px;padding:5px 10px;font-size:12px}
 
+/* 开关 */
 .i-switch{position:relative; display:inline-block; width:40px; height:24px; margin:0; background-color:#27c24c; border-radius:30px; vertical-align:middle; cursor:pointer;}
 .i-switch input{position:absolute; opacity:0;}
 .i-switch input:checked + i:before{top:50%; right:5px; bottom:50%; left:50%; border:0; border-radius:5px;}
@@ -55,44 +84,54 @@ textarea.form-control{height:60px; line-height:normal;overflow:hidden;resize:non
 .i-switch-lg i:after{width:28px;}
 .i-switch input:focus-visible + i{outline:2px solid #1890ff; outline-offset:2px;}
 
-.i-check{padding-left:24px; cursor:pointer; -webkit-user-select:none; user-select:none;}
-.i-check input{position:absolute; margin-left:-20px; opacity:0;}
+/*
+ * 复选/单选尺寸：@box 为方框边长，@dot 为勾选点边长
+ * 约束：padding-left = 框宽 + 4，方框负边距 = -框宽，勾选点居中于内框（内框 = 框宽 - 2px 边框）
+ */
+.i-box(@box; @dot) {
+    padding-left: (@box + 4px);
+    input{margin-left: -@box;}
+    > i{width: @box; height: @box; margin-left: -@box; margin-right: 4px;}
+    input:checked + i:before{
+        top: ((@box - 2px - @dot) / 2);
+        left: ((@box - 2px - @dot) / 2);
+        width: @dot;
+        height: @dot;
+    }
+}
+
+/* 复选框 */
+.i-check{cursor:pointer; -webkit-user-select:none; user-select:none; .i-box(20px; 10px);}
+.i-check input{position:absolute; opacity:0;}
 .i-check input:checked + i{border-color:#27c24c;}
-.i-check input:checked + i:before{top:4px; left:4px; width:10px; height:10px; background-color:#27c24c;}
+.i-check input:checked + i:before{background-color:#27c24c;}
 .i-check input:checked + span .active{display:inherit;}
 .i-check input[type='radio'] + i, .i-check input[type='radio'] + i:before{border-radius:50%;}
 .i-check input[disabled] + i{border-color:#dee5e7;}
 .i-check input[disabled] + i:before{background-color:#dee5e7;}
-.i-check > i{position:relative; display:inline-block; width:20px; height:20px; margin:-2px 4px 0 -20px; line-height:1; border:1px solid #cfdadd; background-color:#fff; vertical-align:middle;}
+.i-check > i{position:relative; display:inline-block; margin-top:-2px; line-height:1; border:1px solid #cfdadd; background-color:#fff; vertical-align:middle;}
 .i-check > i:before{position:absolute; top:50%; left:50%; width:0; height:0; background-color:transparent; content:''; transition:all .2s;}
 .i-check > span{margin-left:0;}
 .i-check > span .active{display:none;}
-.i-check-xs input:checked + i:before{top:4px; left:4px; width:4px; height:4px;}
-.i-check-xs{padding-left:16px;}
-.i-check-xs > i{width:12px; height:12px; margin-left:-12px;}
-.i-check-sm input:checked + i:before{top:4px; left:4px; width:8px; height:8px;}
-.i-check-sm{padding-left:22px;}
-.i-check-sm > i{width:18px; height:18px; margin-left:-18px;}
+.i-check-xs{.i-box(12px; 4px);}
+.i-check-sm{.i-box(18px; 8px);}
 .i-check input:focus-visible + i{outline:2px solid #1890ff; outline-offset:2px;}
 
-.i-radio{padding-left:24px; cursor:pointer; -webkit-user-select:none; user-select:none;}
-.i-radio input{position:absolute; margin-left:-20px; opacity:0;}
+/* 单选框 */
+.i-radio{cursor:pointer; -webkit-user-select:none; user-select:none; .i-box(20px; 10px);}
+.i-radio input{position:absolute; opacity:0;}
 .i-radio input:checked + i{border-color:#27c24c;}
-.i-radio input:checked + i:before{top:4px; left:4px; width:10px; height:10px; background-color:#27c24c;}
+.i-radio input:checked + i:before{background-color:#27c24c;}
 .i-radio input:checked + span .active{display:inherit;}
 .i-radio input[type='radio'] + i, .i-radio input[type='radio'] + i:before{border-radius:50%;}
 .i-radio input[disabled] + i{border-color:#dee5e7;}
 .i-radio input[disabled] + i:before{background-color:#dee5e7;}
-.i-radio > i{position:relative; display:inline-block; width:20px; height:20px; margin:-2px 4px 0 -20px; line-height:1; border:1px solid #cfdadd; background-color:#fff; vertical-align:middle;}
+.i-radio > i{position:relative; display:inline-block; margin-top:-2px; line-height:1; border:1px solid #cfdadd; background-color:#fff; vertical-align:middle;}
 .i-radio > i:before{position:absolute; top:50%; left:50%; width:0; height:0; background-color:transparent; content:''; transition:all .2s;}
 .i-radio > span{margin-left:0;}
 .i-radio > span .active{display:none;}
-.i-radio-xs input:checked + i:before{top:4px; left:4px; width:4px; height:4px;}
-.i-radio-xs{padding-left:16px;}
-.i-radio-xs > i{width:12px; height:12px; margin-left:-12px;}
-.i-radio-sm input:checked + i:before{top:4px; left:4px; width:8px; height:8px;}
-.i-radio-sm{padding-left:22px;}
-.i-radio-sm > i{width:18px; height:18px; margin-left:-18px;}
+.i-radio-xs{.i-box(12px; 4px);}
+.i-radio-sm{.i-box(18px; 8px);}
 .i-radio input:focus-visible + i{outline:2px solid #1890ff; outline-offset:2px;}
 
 /* 分页 */
